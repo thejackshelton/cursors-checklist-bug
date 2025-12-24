@@ -1,4 +1,4 @@
-import { type BindableProps, useBindings } from "@qds.dev/utils";
+import { type BindableProps, useBindings } from "../../utils/bindings";
 import {
   component$,
   type PropsOf,
@@ -7,7 +7,7 @@ import {
   useContextProvider,
   useId,
   useSignal,
-  useTask$
+  useTask$,
 } from "@qwik.dev/core";
 import { Render } from "../render/render";
 import { type CheckboxContext, checkboxContextId } from "./checkbox-context";
@@ -35,13 +35,11 @@ type CheckboxBinds = {
 export const CheckboxRoot = component$((props: PublicCheckboxRootProps) => {
   const { onChange$, name, required, value, ...rest } = props;
 
-  const { checkedSig: checked, disabledSig: isDisabled } = useBindings<CheckboxBinds>(
-    props,
-    {
+  const { checkedSig: checked, disabledSig: isDisabled } =
+    useBindings<CheckboxBinds>(props, {
       checked: false,
-      disabled: false
-    }
-  );
+      disabled: false,
+    });
 
   const isInitialRender = useSignal(true);
   const localId = useId();
@@ -60,7 +58,7 @@ export const CheckboxRoot = component$((props: PublicCheckboxRootProps) => {
     required,
     value,
     triggerRef,
-    describedByIds
+    describedByIds,
   };
 
   useContextProvider(checkboxContextId, context);
