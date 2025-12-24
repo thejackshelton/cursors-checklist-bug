@@ -1,16 +1,36 @@
-import { component$ } from "@builder.io/qwik";
-import type { DocumentHead } from "@builder.io/qwik-city";
+import { component$ } from "@qwik.dev/core";
+import type { DocumentHead } from "@qwik.dev/router";
+import { Checklist } from "~/components/checklist";
 
 export default component$(() => {
+  const items = Array.from({ length: 4 }, (_, i) => `Item ${i + 1}`);
+
   return (
-    <>
-      <h1>Hi 👋</h1>
-      <div>
-        Can't wait to see what you build with qwik!
-        <br />
-        Happy coding.
+    <Checklist.Root data-testid="root">
+      <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+        <Checklist.SelectAll data-testid="main-trigger">
+          <Checklist.SelectAllIndicator data-testid="main-indicator">
+            <span data-check-icon>Checked</span>
+            <span data-minus-icon>-</span>
+          </Checklist.SelectAllIndicator>
+        </Checklist.SelectAll>
       </div>
-    </>
+      <div style={{ marginLeft: "32px" }}>
+        {items.map((item) => (
+          <Checklist.Item
+            style={{ marginBottom: "8px", marginTop: "8px" }}
+            data-testid="item"
+            key={item}
+          >
+            <Checklist.ItemTrigger data-testid="trigger">
+              <Checklist.ItemIndicator data-testid="indicator">
+                <span>Checked</span>
+              </Checklist.ItemIndicator>
+            </Checklist.ItemTrigger>
+          </Checklist.Item>
+        ))}
+      </div>
+    </Checklist.Root>
   );
 });
 
